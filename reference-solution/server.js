@@ -4,9 +4,9 @@ const express = require('express');
 const mongoose = require('mongoose');
 
 const PORT = Number(process.env.PORT || 4180);
-const HOST = process.env.HOST || '127.0.0.1';
+const HOST = process.env.HOST || '::1';
 const MONGODB_URI =
-  process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/notification_center';
+  process.env.MONGODB_URI || 'mongodb://[::1]:27017/notification_center';
 
 const notificationSchema = new mongoose.Schema({
   title: { type: String, required: true, trim: true },

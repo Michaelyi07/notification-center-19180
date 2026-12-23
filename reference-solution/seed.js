@@ -6,7 +6,7 @@
 const mongoose = require('mongoose');
 
 const MONGODB_URI =
-  process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/notification_center';
+  process.env.MONGODB_URI || 'mongodb://[::1]:27017/notification_center';
 
 const SEED_ITEMS = [
   { title: 'Welcome to the notification center', read: false },
