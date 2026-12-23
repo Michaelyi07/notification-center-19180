@@ -185,6 +185,12 @@ addBtn.addEventListener('click', async () => {
   }
 });
 
+// Round 3: keep the badge in sync with connectivity changes (offline boundary,
+// back online without a reload) and assert the same API suite on both viewports.
+
+window.addEventListener('online', updateBadge);
+window.addEventListener('offline', updateBadge);
+
 updateBadge();
 
 (async function init() {
