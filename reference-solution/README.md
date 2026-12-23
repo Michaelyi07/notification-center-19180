@@ -13,7 +13,7 @@ npm install && npm start
 - Health check: `GET /health` → `200 {"ok":true,"db":"connected"}`
 - MongoDB URI defaults to `mongodb://[::1]:27017/notification_center`;
   override with `MONGODB_URI`, e.g.
-  `MONGODB_URI=mongodb://[::1]:27018/clawhunt_19180 npm start`
+  `MONGODB_URI=mongodb://[::1]:27018/notification_center npm start`
 - Optional idempotent demo seed (upserts by title): `npm run seed`
 
 ## API
