@@ -1,0 +1,182 @@
+:root {
+  --bg: #f4f5f7;
+  --card: #ffffff;
+  --text: #1f2430;
+  --muted: #6b7280;
+  --accent: #2563eb;
+  --unread: #2563eb;
+  --read: #9ca3af;
+  --danger: #dc2626;
+  --border: #e5e7eb;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  background: var(--card);
+  border-bottom: 1px solid var(--border);
+}
+
+.app-header h1 {
+  font-size: 18px;
+  margin: 0;
+}
+
+.badge {
+  font-size: 12px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+}
+
+.badge-online { background: #dcfce7; color: #166534; border-color: #bbf7d0; }
+.badge-offline { background: #fee2e2; color: #991b1b; border-color: #fecaca; }
+
+.list { flex: 1; padding: 8px; }
+
+.row {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  margin-bottom: 8px;
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  touch-action: pan-y;
+  user-select: none;
+  will-change: transform;
+}
+
+.row .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--unread);
+  flex: 0 0 auto;
+}
+
+.row.read .dot { background: var(--read); }
+
+.row-title { font-size: 14px; }
+.row.read .row-title { color: var(--muted); text-decoration: line-through; }
+
+.undo-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  background: #111827;
+  color: #f9fafb;
+  font-size: 13px;
+}
+
+.undo-bar[hidden] { display: none; }
+
+.undo-bar button {
+  background: var(--accent);
+  border: none;
+  color: #fff;
+  padding: 6px 14px;
+  border-radius: 6px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.undo-bar #undo-dismiss {
+  background: transparent;
+  color: #d1d5db;
+  padding: 4px 8px;
+}
+
+.compose {
+  display: flex;
+  gap: 8px;
+  padding: 12px 16px;
+  background: var(--card);
+  border-top: 1px solid var(--border);
+}
+
+.compose input {
+  flex: 1;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.compose button {
+  background: var(--accent);
+  border: none;
+  color: #fff;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+/* Desktop viewport adaptation (e.g. 1280x800): centered card column */
+@media (min-width: 768px) {
+  .app-header h1 { font-size: 22px; }
+  .list {
+    max-width: 720px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 16px 0;
+  }
+  .row { padding: 16px 20px; }
+  .row-title { font-size: 15px; }
+}
+
+/* --- Alternate solution: CSS scroll-snap rows --- */
+.row {
+  padding: 0;
+  overflow: hidden;
+}
+
+.row-track {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.row-track::-webkit-scrollbar { display: none; }
+
+.row-card {
+  flex: 0 0 100%;
+  scroll-snap-align: start;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+}
+
+.row-reveal {
+  flex: 0 0 120px;
+  scroll-snap-align: start;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--danger);
+  color: #fff;
+  font-size: 13px;
+}
+
+@media (min-width: 768px) {
+  .row-card { padding: 16px 20px; }
+}

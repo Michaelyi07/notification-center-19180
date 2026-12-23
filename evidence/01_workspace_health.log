@@ -1,0 +1,16 @@
+# V1: workspace standalone start + health check
+# command: cd <repo-root>/workspace && MONGODB_URI=mongodb://[::1]:27018/notification_center npm start
+# started: 2026-12-23T13:39:26
+# expected: one-command start ("npm install && npm start"), GET /health -> 200
+
+$ curl -s -o /dev/null -w "%{http_code}" http://[::1]:4180/health
+200
+$ curl -s http://[::1]:4180/health
+{"ok":true,"db":"connected"}
+$ curl -s -o /dev/null -w "%{http_code}" http://[::1]:4180/
+200
+$ curl -s http://[::1]:4180/api/notifications
+{"notifications":[]}
+
+exit_code(curl /health)=0
+result=PASS (HTTP 200, body {"ok":true,"db":"connected"}, static page served)

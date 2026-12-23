@@ -1,0 +1,26 @@
+# V2: reference-solution, full 20-case suite
+# command: cd <repo-root>/verifier && APP_DIR=<repo-root>/reference-solution .venv/Scripts/python -m pytest -v
+# exit_code=0
+# captured: 2026-12-23T13:40:33Z
+
+test_r1_foundation.py::test_r1_health_ok PASSED                          [  5%]
+test_r1_foundation.py::test_r1_list_payload_shape PASSED                 [ 10%]
+test_r1_foundation.py::test_r1_create_returns_201 PASSED                 [ 15%]
+test_r1_foundation.py::test_r1_create_rejects_blank_title PASSED         [ 20%]
+test_r1_foundation.py::test_r1_patch_marks_read_and_persists PASSED      [ 25%]
+test_r1_foundation.py::test_r1_patch_unknown_id_404 PASSED               [ 30%]
+test_r1_foundation.py::test_r1_badge_shows_online_on_both_viewports PASSED [ 35%]
+test_r2_swipe_undo.py::test_r2_swipe_delete_calls_delete_and_removes_row_mobile PASSED [ 40%]
+test_r2_swipe_undo.py::test_r2_swipe_delete_desktop PASSED               [ 45%]
+test_r2_swipe_undo.py::test_r2_slow_drag_below_velocity_keeps_row PASSED [ 50%]
+test_r2_swipe_undo.py::test_r2_undo_button_restores_row PASSED           [ 55%]
+test_r2_swipe_undo.py::test_r2_undo_restores_read_state PASSED           [ 60%]
+test_r2_swipe_undo.py::test_r2_undo_restores_db_row_after_reload PASSED  [ 65%]
+test_r2_swipe_undo.py::test_r2_delete_unknown_id_404 PASSED              [ 70%]
+test_r3_cross_viewport.py::test_r3_api_suite_status_parity PASSED        [ 75%]
+test_r3_cross_viewport.py::test_r3_api_suite_payload_shape_parity PASSED [ 80%]
+test_r3_cross_viewport.py::test_r3_offline_badge_shows_offline PASSED    [ 85%]
+test_r3_cross_viewport.py::test_r3_back_online_badge_restores PASSED     [ 90%]
+test_r3_cross_viewport.py::test_r3_list_render_count_parity PASSED       [ 95%]
+test_r3_cross_viewport.py::test_r3_undo_hidden_without_deletion PASSED   [100%]
+============================= 20 passed in 55.20s =============================

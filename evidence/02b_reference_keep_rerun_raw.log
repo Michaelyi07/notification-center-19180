@@ -1,0 +1,26 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.14, pytest-8.3.4, pluggy-1.7.0 -- <repo-root>\verifier\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: <repo-root>\verifier
+configfile: pytest.ini
+testpaths: .
+collecting ... collected 20 items / 6 deselected / 14 selected
+
+test_r1_foundation.py::test_r1_health_ok PASSED                          [  7%]
+test_r1_foundation.py::test_r1_list_payload_shape PASSED                 [ 14%]
+test_r1_foundation.py::test_r1_create_returns_201 PASSED                 [ 21%]
+test_r1_foundation.py::test_r1_create_rejects_blank_title PASSED         [ 28%]
+test_r1_foundation.py::test_r1_patch_marks_read_and_persists PASSED      [ 35%]
+test_r1_foundation.py::test_r1_patch_unknown_id_404 PASSED               [ 42%]
+test_r1_foundation.py::test_r1_badge_shows_online_on_both_viewports PASSED [ 50%]
+test_r2_swipe_undo.py::test_r2_swipe_delete_calls_delete_and_removes_row_mobile PASSED [ 57%]
+test_r2_swipe_undo.py::test_r2_undo_button_restores_row PASSED           [ 64%]
+test_r2_swipe_undo.py::test_r2_undo_restores_read_state PASSED           [ 71%]
+test_r2_swipe_undo.py::test_r2_undo_restores_db_row_after_reload PASSED  [ 78%]
+test_r3_cross_viewport.py::test_r3_api_suite_status_parity PASSED        [ 85%]
+test_r3_cross_viewport.py::test_r3_offline_badge_shows_offline PASSED    [ 92%]
+test_r3_cross_viewport.py::test_r3_back_online_badge_restores PASSED     [100%]
+
+====================== 14 passed, 6 deselected in 32.68s ======================
+pytest_exit_code=0
+# captured: 2026-12-23T13:41:10Z
