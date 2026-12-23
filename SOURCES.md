@@ -1,6 +1,6 @@
 # SOURCES.md — File Origins, Licenses, and Authorization
 
-Bundle: notification-center-cross-viewport task package (order #19180).
+Bundle: notification-center-cross-viewport task package (order 19180).
 
 ## 1. File origins
 
