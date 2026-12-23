@@ -1,0 +1,17 @@
+{
+  "name": "notification-center-cross-viewport",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Express + MongoDB notification center with mobile/desktop dual-viewport adaptation",
+  "scripts": {
+    "start": "node server.js",
+    "seed": "node seed.js"
+  },
+  "dependencies": {
+    "express": "4.21.2",
+    "mongoose": "8.9.5"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
